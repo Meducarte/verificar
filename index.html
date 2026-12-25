@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verificar certificado · Meducarte</title>
+  <meta name="description" content="Verifique la autenticidad de un certificado emitido por Meducarte.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <p class="brand">Meducarte</p>
+      <p class="brand-subtitle">Verificación de certificados</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="card" id="card">
+      <section id="screen-search" hidden>
+        <h1 tabindex="-1">Verificar un certificado</h1>
+        <p class="lead">Escriba el número del certificado y la cédula de la persona. Los dos aparecen impresos en el certificado.</p>
+        <form id="search-form" novalidate>
+          <div class="field">
+            <label for="number-input">Número del certificado</label>
+            <input id="number-input" name="number" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej. 2026-00042" aria-describedby="number-error">
+            <p id="number-error" class="field-error" hidden>Escriba el número del certificado.</p>
+          </div>
+          <div class="field">
+            <label for="id-input">Cédula</label>
+            <input id="id-input" name="idNumber" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej. 1-0234-0567" aria-describedby="id-hint id-error">
+            <p id="id-hint" class="field-hint">También puede usar DIMEX o pasaporte.</p>
+            <p id="id-error" class="field-error" hidden>Escriba la cédula.</p>
+          </div>
+          <button type="submit" class="button-primary" id="search-button">Verificar</button>
+        </form>
+        <p class="field-hint qr-hint">¿Tiene el certificado a mano? Escanee el código QR con la cámara del celular.</p>
+      </section>
+
+      <section id="screen-loading" aria-live="polite" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <h1 tabindex="-1">Verificando certificado…</h1>
+        <p class="lead">Esto toma sólo unos segundos.</p>
+      </section>
+
+      <section id="screen-result" hidden>
+        <div class="status-icon"></div>
+        <h1 id="result-title" tabindex="-1"></h1>
+        <p class="lead" id="result-message"></p>
+        <dl id="certificate-details" class="certificate-details"></dl>
+        <button type="button" class="button-primary" id="result-new-search">Verificar otro certificado</button>
+      </section>
+
+      <section id="screen-not-found" hidden>
+        <div class="status-icon"></div>
+        <h1 tabindex="-1">No encontramos el certificado</h1>
+        <p class="lead" id="not-found-message"></p>
+        <button type="button" class="button-primary" id="not-found-new-search"></button>
+      </section>
+
+      <section id="screen-error" hidden>
+        <div class="status-icon"></div>
+        <h1 tabindex="-1">No pudimos verificar el certificado</h1>
+        <p class="lead">Hubo un problema al hacer la consulta. Intente de nuevo en unos minutos.</p>
+        <button type="button" class="button-primary" id="error-retry">Intentar de nuevo</button>
+        <button type="button" class="button-secondary" id="error-new-search">Volver a la búsqueda</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">Meducarte · Capacitación médica en Costa Rica</footer>
+</body>
+</html>
